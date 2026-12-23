@@ -166,6 +166,23 @@ Hook(
 )
 ```
 
+### Selecting console methods
+
+Pass a list as the fifth argument to intercept only those methods. Omit it to
+keep the default set. An empty list intercepts nothing and duplicates are ignored.
+
+```ts
+import { Hook, Unhook } from '@arrhont/console-feed'
+
+const messages: unknown[] = []
+const methods = ['warn', 'error'] as const
+const hooked = Hook(console, message => messages.push(message), false, undefined, methods)
+
+console.log('Native console only')
+console.warn('Also forwarded to the callback')
+Unhook(hooked)
+```
+
 ### Limiting serialization
 
 You can limit the number of keys/elements included when serializing objects/arrays.

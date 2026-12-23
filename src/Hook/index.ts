@@ -8,20 +8,30 @@ import {
 import Methods from '../definitions/Methods'
 
 import Parse from './parse'
-import Unhook from '../Unhook'
 import { Encode } from '../Transform'
-// import Construct from './construct'
 
 /**
- * Hook a console constructor and forward messages to a callback
- * @argument console The Console constructor to Hook
- * @argument callback The callback to be called once a message is logged
+ * Forwards calls to selected console methods and preserves their native behavior.
+ *
+ * @param console Console to intercept.
+ * @param callback Receives the forwarded message and the original parsed payload.
+ * @param encode Serialize messages for transport. Defaults to true.
+ * @param limit Maximum number of entries to serialize per object or array.
+ * @param methods Methods to intercept. Omit for the default set or pass [] for none.
+ * @returns The same console with the original methods saved for Unhook.
+ *
+ * @example
+ * ```ts
+ * const hooked = Hook(console, onMessage, false, undefined, ['warn'])
+ * Unhook(hooked)
+ * ```
  */
 export default function Hook(
   console: Console,
   callback: Callback,
   encode = true,
-  limit?: number
+  limit?: number,
+  methods?: readonly (keyof Console | ConsoleMethods)[]
 ) {
   const TargetConsole = console as HookedConsole
   const Storage: Storage = {
@@ -33,7 +43,9 @@ export default function Hook(
   }
 
   // Override console methods
-  for (let method of Methods) {
+  for (const method of methods ?? Methods) {
+    if (Object.prototype.hasOwnProperty.call(Storage.pointers, method)) continue
+
     const NativeMethod = TargetConsole[method]
 
     // Override
