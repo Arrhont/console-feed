@@ -3,8 +3,9 @@ import { Theme } from '../../definitions/Component'
 import { withTheme } from 'emotion-theming'
 import { Root } from '../react-inspector/elements'
 
-import Linkify from 'linkifyjs/react'
-import type { Options } from 'linkifyjs'
+import Linkify from 'linkify-react'
+import { linkifyOptions } from '../linkifyOptions'
+import type { Opts } from 'linkifyjs'
 import { Message } from '../../definitions/Component'
 import Inspector from '../react-inspector'
 
@@ -12,7 +13,7 @@ interface Props {
   log: Message
   quoted: boolean
   theme?: Theme
-  linkifyOptions?: Options
+  linkifyOptions?: Opts
 }
 
 class ObjectTree extends React.PureComponent<Props, any> {
@@ -40,7 +41,11 @@ class ObjectTree extends React.PureComponent<Props, any> {
 
         return (
           <Root data-type="string" key={i}>
-            <Linkify options={this.props.linkifyOptions}>{string}</Linkify>
+            <Linkify
+              options={{ ...linkifyOptions, ...this.props.linkifyOptions }}
+            >
+              {string}
+            </Linkify>
           </Root>
         )
       }

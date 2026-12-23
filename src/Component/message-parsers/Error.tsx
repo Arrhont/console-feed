@@ -1,5 +1,6 @@
 import * as React from 'react'
-import Linkify from 'linkifyjs/react'
+import Linkify from 'linkify-react'
+import { linkifyOptions } from '../linkifyOptions'
 
 function splitMessage(message: string): string {
   const breakIndex = message.indexOf('\n')
@@ -22,7 +23,7 @@ function ErrorPanel({ error }: { error: string }) {
   }
 
   if (!otherErrorLines) {
-    return <Linkify>{error}</Linkify>
+    return <Linkify options={linkifyOptions}>{error}</Linkify>
   }
 
   return (
@@ -30,7 +31,7 @@ function ErrorPanel({ error }: { error: string }) {
       <summary style={{ outline: 'none', cursor: 'pointer' }}>
         {firstLine}
       </summary>
-      <Linkify>{otherErrorLines.join('\n\r')}</Linkify>
+      <Linkify options={linkifyOptions}>{otherErrorLines.join('\n\r')}</Linkify>
     </details>
   )
 }
