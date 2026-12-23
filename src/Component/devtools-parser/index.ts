@@ -1,4 +1,5 @@
-import Linkify from 'linkifyjs/html'
+import Linkify from 'linkify-html'
+import { linkifyOptions } from '../linkifyOptions'
 import formatMessageString from './format-message'
 
 /**
@@ -10,7 +11,10 @@ function formatMessage(args: any[]): string {
 
   formatMessageString(args[0], args.slice(1), formattedResult)
 
-  return Linkify(formattedResult.outerHTML.replace(/(?:\r\n|\r|\n)/g, '<br />'))
+  return Linkify(
+    formattedResult.outerHTML.replace(/(?:\r\n|\r|\n)/g, '<br />'),
+    linkifyOptions
+  )
 }
 
 export default formatMessage

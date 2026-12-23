@@ -2,6 +2,8 @@ import * as React from 'react'
 import { shallow } from 'enzyme'
 
 import Console from '..'
+import formatMessage from '../devtools-parser'
+import ErrorPanel from '../message-parsers/Error'
 
 it('renders', () => {
   const result = shallow(
@@ -122,9 +124,11 @@ it('linkify object', () => {
     />
   )
 
-  expect(result.html()).toContain(
-    '<a href="https://example.com" class="linkified" target="_blank">https://example.com</a>'
-  )
+  const link = result.render().find('a')
+  expect(link.attr('href')).toBe('https://example.com')
+  expect(link.attr('class')).toBe('linkified')
+  expect(link.attr('target')).toBe('_blank')
+  expect(link.text()).toBe('https://example.com')
 })
 
 it('linkify object and pass options', () => {
@@ -143,9 +147,30 @@ it('linkify object and pass options', () => {
     />
   )
 
-  expect(result.html()).toContain(
-    '<a href="https://example.com" class="linkified" target="_blank" rel="nofollow">https://example.com</a>'
-  )
+  const link = result.render().find('a')
+  expect(link.attr('href')).toBe('https://example.com')
+  expect(link.attr('class')).toBe('linkified')
+  expect(link.attr('target')).toBe('_blank')
+  expect(link.text()).toBe('https://example.com')
+  expect(link.attr('rel')).toBe('nofollow')
+})
+
+it('links formatted URLs and keeps email links in the current tab', () => {
+  const container = document.createElement('div')
+  container.innerHTML = formatMessage([
+    '%s',
+    'https://example.com user@example.com',
+  ])
+  const [url, email] = Array.from(container.querySelectorAll('a'))
+  expect(url.target).toBe('_blank')
+  expect(url.className).toBe('linkified')
+  expect(email.getAttribute('href')).toBe('mailto:user@example.com')
+  expect(email.hasAttribute('target')).toBe(false)
+})
+
+it('links URLs in error details', () => {
+  const error = shallow(<ErrorPanel error={'Error\nhttps://example.com'} />)
+  expect(error.render().find('a').attr('href')).toBe('https://example.com')
 })
 
 it('allows all types methods', () => {

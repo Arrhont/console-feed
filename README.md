@@ -1,6 +1,6 @@
 # @arrhont/console-feed
 
-An independent fork of [console-feed](https://github.com/samdenty/console-feed) by Sam Denty and contributors. This release uses react-inspector 9 and removes the eval call during initialization for applications with a strict Content Security Policy.
+An independent fork of [console-feed](https://github.com/samdenty/console-feed) by Sam Denty and contributors. This release uses Linkify 4 and react-inspector 9. It removes the eval call during initialization for applications with a strict Content Security Policy.
 
 React 18 and 19 match the inspector's peer dependency. React 16 and 17 may trigger peer dependency warnings.
 
@@ -99,7 +99,7 @@ Sets the font color for the component. Default - `light`
 
 ### `styles?: Styles`
 
-Defines the custom styles to use on the component - see [`Styles.d.ts`](https://github.com/Arrhont/console-feed/blob/release/arrhont-3.6.1/src/definitions/Styles.d.ts)
+Defines the custom styles to use on the component - see [`Styles.d.ts`](https://github.com/Arrhont/console-feed/blob/master/src/definitions/Styles.d.ts)
 
 ### `searchKeywords?: string`
 
