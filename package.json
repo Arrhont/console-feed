@@ -1,14 +1,14 @@
 {
-  "name": "console-feed",
-  "version": "3.6.0",
+  "name": "@arrhont/console-feed",
+  "version": "3.6.1",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
-  "description": "A React component that displays console logs from the current page, an iframe or transported across a server",
+  "description": "React console viewer forked from console-feed, with react-inspector 9 and eval-free initialization.",
   "scripts": {
-    "prepack": "yarn build",
+    "prepack": "npm run build",
     "build": "tsc -p ./tsconfig.build.json --declaration && for file in src/**/*.d.ts; do cp $file ${file/src/lib}; done",
     "start": "vite demo",
-    "release": "yarn test && yarn build && yarn publish",
+    "release": "npm test && npm publish",
     "precommit": "pretty-quick --staged",
     "test": "jest --verbose",
     "test:coverage": "jest --coverage",
@@ -60,9 +60,7 @@
     "react": "^15.x || ^16.x || ^17.x || ^18.x || ^19.x"
   },
   "files": [
-    "es",
-    "lib",
-    "umd"
+    "lib"
   ],
   "keywords": [
     "devtools",
@@ -82,14 +80,15 @@
     "ui",
     "view"
   ],
-  "homepage": "https://stackblitz.com/github/samdenty/console-feed?file=demo%2Fpublic%2Fiframe.html",
+  "homepage": "https://github.com/Arrhont/console-feed/tree/release/arrhont-3.6.1#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/samdenty/console-feed.git"
-  },
-  "bugs": {
-    "url": "https://github.com/samdenty/console-feed/issues"
+    "url": "https://github.com/Arrhont/console-feed.git"
   },
   "author": "Sam Denty <samddenty@gmail.com> (http://github.com/samdenty)",
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

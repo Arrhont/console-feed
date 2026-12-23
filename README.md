@@ -1,33 +1,12 @@
-# console-feed [![Sponsors](https://img.shields.io/github/sponsors/samdenty?label=Sponsors)](https://github.com/sponsors/samdenty)
+# @arrhont/console-feed
 
-[Sponsor this project](https://github.com/sponsors/samdenty)
+An independent fork of [console-feed](https://github.com/samdenty/console-feed) by Sam Denty and contributors. This release uses react-inspector 9 and removes the eval call during initialization for applications with a strict Content Security Policy.
 
-[![npm version](https://img.shields.io/npm/v/console-feed.svg?style=flat-square)](https://www.npmjs.com/package/console-feed)
-[![npm downloads](https://img.shields.io/npm/dm/console-feed.svg?style=flat-square)](https://www.npmjs.com/package/console-feed)
-[![Demo](https://img.shields.io/badge/StackBlitz-Demo-yellow.svg?style=flat-square)](https://stackblitz.com/github/samdenty/console-feed?file=demo%2Fpublic%2Fiframe.html)
+React 18 and 19 match the inspector's peer dependency. React 16 and 17 may trigger peer dependency warnings.
 
 A React component that displays console logs from the current page, an iframe or transported across a server.
 
 ![Demo](https://user-images.githubusercontent.com/13242392/38513414-1bc32870-3c26-11e8-9a8f-0989d2142b1c.png)
-
-## Alternative to `console-feed`
-
-https://github.com/liriliri/chii supports the embedding the entire Chrome devtools.
-
-https://github.com/tachibana-shin/vue-console-feed is a fork for Vue.JS
-
-## Who's using it
-
-- [Firebase studio](https://studio.firebase.google.com)
-- [Tesla](https://github.com/teslamotors/informed)
-- [CodeSandbox.io](https://codesandbox.io)
-- [Framer](https://www.framer.com)
-- [Plunker](https://plnkr.co)
-- [P5.js Editor](https://editor.p5js.org)
-- [Builder.io](https://builder.io)
-- [Utopia](https://utopia.app/project)
-- [facebook/flipper](https://github.com/facebook/flipper)
-- [Effector playground](https://share.effector.dev/)
 
 ## Features
 
@@ -43,18 +22,18 @@ https://github.com/tachibana-shin/vue-console-feed is a fork for Vue.JS
 ## Install
 
 ```sh
-yarn add console-feed
+yarn add @arrhont/console-feed
 # or
-npm install console-feed
+npm install @arrhont/console-feed
 ```
 
 ## Basic usage
 
-[StackBlitz](https://stackblitz.com/github/samdenty/console-feed?file=demo%2Fpublic%2Fiframe.html)
+[Upstream demo on StackBlitz](https://stackblitz.com/github/samdenty/console-feed?file=demo%2Fpublic%2Fiframe.html)
 
 ```js
 import React from 'react'
-import { Hook, Console, Decode } from 'console-feed'
+import { Hook, Console, Decode } from '@arrhont/console-feed'
 
 class App extends React.Component {
   state = {
@@ -83,7 +62,7 @@ OR with hooks:
 
 ```js
 import React, { useState, useEffect } from 'react'
-import { Console, Hook, Unhook } from 'console-feed'
+import { Console, Hook, Unhook } from '@arrhont/console-feed'
 
 const LogsContainer = () => {
   const [logs, setLogs] = useState([])
@@ -120,7 +99,7 @@ Sets the font color for the component. Default - `light`
 
 ### `styles?: Styles`
 
-Defines the custom styles to use on the component - see [`Styles.d.ts`](https://github.com/samdenty/console-feed/blob/master/src/definitions/Styles.d.ts)
+Defines the custom styles to use on the component - see [`Styles.d.ts`](https://github.com/Arrhont/console-feed/blob/release/arrhont-3.6.1/src/definitions/Styles.d.ts)
 
 ### `searchKeywords?: string`
 
